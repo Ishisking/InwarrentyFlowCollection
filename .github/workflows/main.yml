@@ -15,7 +15,7 @@ on:
 
             steps:
               -name: Checkout the code
-               uses: actions/checkout@v7.0.1
+               uses: actions/checkout@v6.1.0
 
               -name: Install Nodejs and npm
                uses: actions/setup-node@v7.2.0
