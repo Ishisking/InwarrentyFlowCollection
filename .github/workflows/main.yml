@@ -1,39 +1,43 @@
-name : Postman Collection Workflow
+
+name: Postman Collection Workflow
 
 on:
   push:
-    branches: [Main]
-    workflow_dispatch:
-    schedule:
-        -cron : 30 02 * * * # 8 am IST Every day
-        -cron : 30 13 * * * # 7 pm IST Every day
-        -cron : 00 06 * * 1-5 # 11 30 pm IST Monday to Friday
+    branches:
+      - Main
 
-        jobs: 
-          run-postman-tests:
-            runs-on: ubuntu-latest
+  workflow_dispatch:
 
-            steps:
-              -name: Checkout Code
-               uses: actions/checkout@v6.1.0
+  schedule:
+    - cron: '30 02 * * *' # 8:00 AM IST every day
+    - cron: '30 13 * * *' # 7:00 PM IST every day
+    - cron: '00 06 * * 1-5' # 11:30 AM IST Monday to Friday
 
-              -name: Install Nodejs and npm
-               uses: actions/setup-node@v7.2.0
-               with: 
-                 node-version: 26
+jobs:
+  run-postman-tests:
+    runs-on: ubuntu-latest
 
-              -name: Install Newman and Html-extra globally
-               run:  |
-                    npm install -g newman
-                    npm install -g newman-reporter-htmlextra
-                    
-              -name: Run the Postman Collection with newman
-               run:  |
-                    newman run InWarrantyFlowCollectionNew.postman_collection.json \
-                    -e QA.postman_environment.json \
-                    -d testdata.csv \
-                    -r cli,htmlextra
+    steps:
+      # Step 1: Checkout repository
+      - name: Checkout
+        uses: actions/checkout@v6.1.0
 
-               
-               
-              
+      # Step 2: Install Node.js and npm
+      - name: Install Node.js and npm
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 26
+
+      # Step 3: Install Newman and HTML Extra reporter
+      - name: Install Newman and HTML Extra globally
+        run: |
+          npm install -g newman
+          npm install -g newman-reporter-htmlextra
+
+      # Step 4: Execute Postman collection
+      - name: Run Postman Collection with Newman
+        run: |
+          newman run InWarrantyFlowCollectionNew.postman_collection.json \
+            -e QA.postman_environment.json \
+            -d testdata.csv \
+            -r cli,htmlextra
