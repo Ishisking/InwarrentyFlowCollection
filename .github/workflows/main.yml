@@ -48,3 +48,10 @@ jobs:
         with:
          name: Newman Report
          path: newman/*.html
+      # Step 6: Deployment to Github Pages
+      - name: Creating GitHub Page Branch
+        if: always()
+        uses: peaceiris/actions-gh-pages@v4.1.0
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: newman/
