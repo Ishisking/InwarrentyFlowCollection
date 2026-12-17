@@ -43,6 +43,7 @@ jobs:
             -r cli,htmlextra
       # Step 5: Archive the Report
       - name: newman Report
+        if: always() # ensure that archive is executed irrespective of whether the previous step has passed or failed
         uses: actions/upload-artifact@v7.0.2
         with:
          name: Newman Report
