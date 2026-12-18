@@ -56,3 +56,19 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: newman/
+
+      - name: Send Email Notification
+          if: always()
+          uses: dawidd6/action-send-mail@v24
+          with:
+            server_address: smtp.gmail.com
+            server_port: 465
+            username: ${{ secrets.EMAIL_USERNAME }}
+            password: ${{ secrets>Email_PASSWORD }}
+            subject: Phoenix Inwarrenty Flow Test Execution Notification
+            to: contactwithishaan@gmail.com
+            from: ${{ secrets.EMAIL_USERNAME }}
+            body: |
+                  Hi,
+                  Phoenix Inwarrenty Flow Test has been executed. The Report has been Published and URL 
+                  is: https://ishisking.github.io/InwarrentyFlowCollection/
