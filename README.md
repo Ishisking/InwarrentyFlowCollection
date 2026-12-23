@@ -15,3 +15,24 @@ The latest report is mailed to the team members using GMAIL : SMTP.
 7. Github Pages
 8. CSV for Data Driven Testing
 9. AWS EC2 instance for self hosted github runner
+
+## Github Pages ##
+You can directly view the latest test report of the Postman test at the Github page Link : https://ishisking.github.io/InwarrentyFlowCollection/
+
+## How to run the Project? ##
+You can run the project on your local system for that :
+1. Clone the Project on local System https://github.com/Ishisking/InwarrentyFlowCollection.git
+2. Install Node.js and NPM from https://nodejs.org/en
+3. Install Newman using : npm install -g newman
+4. Install Newman-reporter-html-extra using : npm install -g newman-reporter-htmlextra
+5. Run the Newman Command :
+             newman run InWarrantyFlowCollectionNew.postman_collection.json \
+            -e QA.postman_environment.json \
+            -d testdata.csv \
+            -r cli,htmlextra \
+            --reporter-htmlextra-export ./newman/index.html
+
+   ## HTML Report ##
+   The Report will be created in the newman folder
+   ![Postman Report]([https://ishisking.github.io/InwarrentyFlowCollection/](https://github.com/Ishisking/InwarrentyFlowCollection/blob/static-content/Newman-Report.jpg))
+   
