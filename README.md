@@ -4,6 +4,8 @@ Github Action will trigger the project execution on every push to the main branc
 The HTML report is archieved and kept in the artifact section for the team to download it. Along with that they can view the report directly from the github page : https://ishisking.github.io/InwarrentyFlowCollection/
 The latest report is mailed to the team members using GMAIL : SMTP.
 
+## About Me ##
+Hi My Name is Eshan Nashine. I have 2 years of experience in Testing. My Skillset includes UI Automation with Selenium Webdriver, Cypress, Playwright, and API Testing. I use Rest Assured and Postman. you can connect with me over : (https://www.linkedin.com/in/eshan-testingforquality/)
 
 ## Testing Coverage ##
 1. Happy Flow Testing
